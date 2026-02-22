@@ -1,0 +1,34 @@
+services:
+  nginx:
+    image: nginx:1.28.2-alpine3.23
+    container_name: nextbale-proxy
+    restart: always
+
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./certbot/www:/var/www/certbot:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+
+    networks:
+      - proxy
+
+  certbot:
+    image: certbot/certbot:v5.3.1
+    container_name: nextbale-certbot
+
+    entrypoint: /bin/sh
+    command: -c "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot; sleep 12h; done"
+
+    volumes:
+      - ./certbot/www:/var/www/certbot
+      - ./certbot/conf:/etc/letsencrypt
+
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
