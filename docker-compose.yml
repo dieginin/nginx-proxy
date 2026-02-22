@@ -18,6 +18,7 @@ services:
   certbot:
     image: certbot/certbot:v5.3.1
     container_name: nextbale-certbot
+    restart: always
 
     entrypoint: /bin/sh
     command: -c "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot; sleep 12h; done"

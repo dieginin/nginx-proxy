@@ -34,10 +34,11 @@ docker compose up -d nginx
 ## 5) Emitir certificado SSL (primera vez)
 
 ```bash
-docker compose run --rm certbot certonly \
+docker compose run --rm \
+  --entrypoint certbot certbot certonly \
   --webroot -w /var/www/certbot \
   -d scheduly.nextbale.com \
-  --email TU_EMAIL \
+  --email diegobalestra@nextbale.com \
   --agree-tos \
   --no-eff-email
 ```
